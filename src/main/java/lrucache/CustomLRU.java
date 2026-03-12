@@ -23,6 +23,9 @@ public class CustomLRU<K, V> {
     private final Map<K, CustomNode<K, V>> lru;
 
     public CustomLRU(int capacity){
+        if(capacity <= 0){
+            throw new IllegalArgumentException("Capacity must be greater than zero!");
+        }
         this.capacity = capacity;
         head = new CustomNode<K, V>(null, null);
         tail = new CustomNode<K, V>(null, null);
