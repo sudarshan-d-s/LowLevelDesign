@@ -1,14 +1,88 @@
 package lrucache;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        // LRU functionality test
-//        testLinkedHasMapLRU();
-//        System.out.println();
-        // LRU functionality test
-        testCustomLRU();
+        List<Employee> employees = List.of(new Employee(1, "him", "dep1", 100.0),
+                new Employee(5, "sud", "dep2", 800.0),
+                new Employee(3, "nothim","dep1", 700.0),
+                new Employee(4, "notsud_", "dep2", 500.0),
+                new Employee(2, "cat", "dep2", 300.0));
+
+//        String e = employees.stream().map(Employee::getName).max(Comparator.comparingInt(String::length)).orElse("");
+//        System.out.println(e);
+
+
+//        Map<String, Double> avgSalaryByDept =
+//                employees.stream()
+//                        .collect(Collectors.groupingBy(
+//                                Employee::getDepartment,
+//                                Collectors.averagingDouble(Employee::getSalary)
+//                        ));
+//        System.out.println(avgSalaryByDept);
+
+//        Map<String, List<String>> result =
+//                employees.stream()
+//                        .collect(Collectors.groupingBy(
+//                                Employee::getDepartment,
+//                                Collectors.mapping(Employee::getName, Collectors.toList())
+//                        ));
+//        System.out.println(result);
+
+    }
+
+    static class Employee{
+        private int id;
+        private String name;
+        private String department;
+        private double salary;
+
+        public Employee(int id, String name, String department, double salary) {
+            this.id = id;
+            this.name = name;
+            this.department = department;
+            this.salary = salary;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public int getId() {
+            return id;
+        }
+
+        public void setId(int id) {
+            this.id = id;
+        }
+
+        public String getDepartment() {
+            return department;
+        }
+
+        public void setDepartment(String department) {
+            this.department = department;
+        }
+
+        public double getSalary() {
+            return salary;
+        }
+
+        public void setSalary(double salary) {
+            this.salary = salary;
+        }
     }
 
     private static void testLinkedHasMapLRU(){

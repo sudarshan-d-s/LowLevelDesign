@@ -1,0 +1,13 @@
+Requirements
+- Given a 2D board of dimension rows, columns. 
+- Players take turns making their move.
+  - A move involves placing a disk on a specific column in the given board.
+  - The disk is placed on the first empty space in the column from the bottom moving upwards.
+- The game ends when:
+  - There are four consecutive disks with the same color, either vertically, horizontally or diagonally.
+  - The board is full, then it's a draw.
+- Invalid moves are rejected clearly.
+  - Moving in a full board.
+  - Moving in a full column.
+  - Moving in an invalid column.
+  - Moving out of turn.
