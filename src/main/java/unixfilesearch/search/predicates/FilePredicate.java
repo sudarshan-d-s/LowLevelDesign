@@ -1,4 +1,4 @@
-package unixfilesearch.search;
+package unixfilesearch.search.predicates;
 
 import unixfilesearch.file.FileNode;
 

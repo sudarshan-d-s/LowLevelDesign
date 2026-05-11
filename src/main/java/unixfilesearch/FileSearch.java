@@ -2,35 +2,42 @@ package unixfilesearch;
 
 import unixfilesearch.file.DirectoryNode;
 import unixfilesearch.file.FileNode;
-import unixfilesearch.file.FileNodeType;
 import unixfilesearch.search.SearchCriteria;
+import unixfilesearch.file.FileAttribute;
 
+import java.io.File;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.List;
 
 public class FileSearch {
 
     public List<FileNode> search(FileNode fileNode, SearchCriteria searchCriteria){
+        Deque<FileNode> queue = new ArrayDeque<>();
         List<FileNode> files = new ArrayList<>();
-        searchHelper(fileNode, searchCriteria, files);
-        return files;
-    }
 
-    private void searchHelper(FileNode fileNode, SearchCriteria searchCriteria, List<FileNode> files){
-        if(null == fileNode){
-          return;
-        }
+        queue.offer(fileNode);
 
-        if(searchCriteria.isMatch(fileNode)){
-            files.add(fileNode);
-        }
+        while(!queue.isEmpty()){
+            FileNode file = queue.poll();
 
-        if(fileNode.getFileType() == FileNodeType.DIRECTORY){
-            for(FileNode file : ((DirectoryNode)fileNode).getChildren()){
-                searchHelper(file, searchCriteria, files);
+            if(searchCriteria.isMatch(file)){
+                files.add(file);
             }
+
+            Boolean isDirectory = (Boolean)file.extractAttribute(FileAttribute.IS_DIRECTORY);
+            if(!isDirectory){
+                continue;
+            }
+
+            for(FileNode curFile : ((DirectoryNode)file).getChildren()){
+                queue.offer(curFile);
+            }
+
         }
 
+        return files;
     }
 
 }

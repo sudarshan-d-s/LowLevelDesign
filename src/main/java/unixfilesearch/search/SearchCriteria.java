@@ -1,6 +1,7 @@
 package unixfilesearch.search;
 
 import unixfilesearch.file.FileNode;
+import unixfilesearch.search.predicates.FilePredicate;
 
 public class SearchCriteria {
 
