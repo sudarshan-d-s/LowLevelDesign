@@ -1,10 +1,7 @@
 package unixfilesearch;
 
 import org.junit.jupiter.api.Test;
-import unixfilesearch.file.DirectoryNode;
-import unixfilesearch.file.FileAttribute;
-import unixfilesearch.file.FileNode;
-import unixfilesearch.file.RegularFileNode;
+import unixfilesearch.file.*;
 import unixfilesearch.search.SearchCriteria;
 import unixfilesearch.search.operators.impl.EqualsOperator;
 import unixfilesearch.search.operators.impl.RegExMatchOperator;
@@ -34,12 +31,10 @@ public class FileSearchTest {
                 new SearchCriteria(
                         new AndPredicate(
                                 List.of(
+                                        new SimpleFilePredicate<>(FileNode::isDirectory,
+                                                false, new EqualsOperator<>()),
                                         new SimpleFilePredicate<>(
-                                                FileAttribute.IS_DIRECTORY,
-                                                false,
-                                                new EqualsOperator<>()),
-                                        new SimpleFilePredicate<>(
-                                                FileAttribute.OWNER,
+                                                FileNode::getOwner,
                                                 "ge.*",
                                                 new RegExMatchOperator<>()))));
 
@@ -50,7 +45,7 @@ public class FileSearchTest {
         // Verify that only one file matches the criteria
         assertEquals(1, result.size());
         // Verify that the matching file is "b"
-        assertEquals("b", result.get(0).extractAttribute(FileAttribute.NAME));
+        assertEquals("b", result.getFirst().getName());
     }
 
 }

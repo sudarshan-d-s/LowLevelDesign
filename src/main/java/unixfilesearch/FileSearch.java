@@ -26,7 +26,7 @@ public class FileSearch {
                 files.add(file);
             }
 
-            Boolean isDirectory = (Boolean)file.extractAttribute(FileAttribute.IS_DIRECTORY);
+            Boolean isDirectory = (Boolean)file.isDirectory();
             if(!isDirectory){
                 continue;
             }
